@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ctrl+Create - BIDC Manufacturing Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar" aria-label="Navigation">
+    <div class="sidebar-brand">
+      <div class="brand-lockup">
+        <svg class="brand-shield" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 2 L40 10 L40 30 C40 40 32 48 22 51 C12 48 4 40 4 30 L4 10 Z" fill="none" stroke="#DAAA00" stroke-width="1.8"/>
+          <text x="22" y="36" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="28" fill="#CFB991" letter-spacing="1">P</text>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-super">Purdue University</div>
+          <div class="brand-name">Ctrl+Create</div>
+        </div>
+      </div>
+      <div class="brand-sub">ML-assisted material &amp; process selection for the Bechtel Innovation &amp; Design Center</div>
+    </div>
+    <nav class="step-nav" aria-label="Progress steps">
+      <div class="nav-step active" id="nav0"><div class="step-dot" aria-hidden="true">01</div><div class="step-info"><div class="step-num">STEP 01</div><div class="step-name">Part Assessment</div></div></div>
+      <div class="nav-step" id="nav1"><div class="step-dot" aria-hidden="true">02</div><div class="step-info"><div class="step-num">STEP 02</div><div class="step-name">Material Selection</div></div></div>
+      <div class="nav-step" id="nav2"><div class="step-dot" aria-hidden="true">03</div><div class="step-info"><div class="step-num">STEP 03</div><div class="step-name">Part Details</div></div></div>
+      <div class="nav-step" id="nav3"><div class="step-dot" aria-hidden="true">04</div><div class="step-info"><div class="step-num">STEP 04</div><div class="step-name">BIDC Recommendation</div></div></div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="footer-links">
+        <a class="footer-link" href="https://www.purdue.edu/bidc/" target="_blank" rel="noopener">🏛 BIDC Website ↗</a>
+        <a class="footer-link" href="https://www.purdue.edu/bidc/resources/" target="_blank" rel="noopener">🔧 Machine Lab Resources ↗</a>
+        <a class="footer-link" href="https://engineering.purdue.edu" target="_blank" rel="noopener">⚙️ Purdue Engineering ↗</a>
+      </div>
+      <div class="footer-bottom">
+        <div class="boilermaker">BOILER UP ✶</div>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode">
+          <span class="toggle-icon">🌙</span>
+          <span id="toggle-label">DARK</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-scroll">
+
+    <!-- #7 Session resume banner ──────────────────────────────── -->
+    <div id="resume-banner" class="resume-banner" style="display:none" role="alert">
+      <p>You have a <strong>session in progress</strong> — resume where you left off?</p>
+      <div class="resume-btns">
+        <button class="btn-resume" onclick="resumeSession()">Resume →</button>
+        <button class="btn-dismiss" onclick="dismissResume()">Start Fresh</button>
+      </div>
+    </div>
+    <div class="step-progress" aria-hidden="true">
+      <div class="sp-seg active" id="sp0"></div>
+      <div class="sp-seg" id="sp1"></div>
+      <div class="sp-seg" id="sp2"></div>
+      <div class="sp-seg" id="sp3"></div>
+    </div>
+
+    <!-- STEP 0 -->
+    <section class="step-panel active" id="step0" aria-label="Part Assessment">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Step 01 of 04</div>
+        <div class="panel-title">Tell Us About<br>Your Part</div>
+        <p class="panel-desc">Answer eight plain-English questions. Our ML system predicts the right strength &amp; density constraints automatically.</p>
+      </div>
+      <div class="q-grid-2">
+        <div>
+          <div class="q-block">
+            <label class="q-label">What does this part do?</label>
+            <p class="q-sublabel">Pick the role that best describes its primary function. All 15 options map to trained ML values.</p>
+            <div class="pill-group" role="group" id="pg-machine">
+              <button class="pill" data-val="structural"     data-tooltip="carries loads between two or more points" aria-pressed="false">🏗 Structural frame</button>
+              <button class="pill" data-val="bracket"        data-tooltip="holds a component in a fixed position" aria-pressed="false">🔧 Mount or bracket</button>
+              <button class="pill" data-val="housing"        data-tooltip="encloses and protects internal parts" aria-pressed="false">📦 Housing or shell</button>
+              <button class="pill" data-val="shaft"          data-tooltip="rotates to transmit torque along its axis" aria-pressed="false">⚡ Shaft or spindle</button>
+              <button class="pill" data-val="axle"           data-tooltip="fixed pin that a wheel or load rotates around" aria-pressed="false">⇄ Axle</button>
+              <button class="pill" data-val="gear"           data-tooltip="meshes to transmit or change rotational motion" aria-pressed="false">⚙️ Gear or sprocket</button>
+              <button class="pill" data-val="pulley"         data-tooltip="redirects or tensions a belt, rope, or cable" aria-pressed="false">🎡 Pulley or sheave</button>
+              <button class="pill" data-val="wheel"          data-tooltip="rolls on a surface, track, or another part" aria-pressed="false">🛞 Wheel or roller</button>
+              <button class="pill" data-val="lever"          data-tooltip="amplifies or redirects a mechanical force" aria-pressed="false">💪 Lever or link</button>
+              <button class="pill" data-val="cam"            data-tooltip="converts rotation to linear or oscillating motion" aria-pressed="false">🎯 Cam or crank</button>
+              <button class="pill" data-val="bearing"        data-tooltip="low-friction interface between moving parts" aria-pressed="false">🔵 Bearing or bushing</button>
+              <button class="pill" data-val="screw"          data-tooltip="clamps parts or converts torque to translation" aria-pressed="false">🔩 Fastener or lead screw</button>
+              <button class="pill" data-val="spring"         data-tooltip="stores energy and restores shape elastically" aria-pressed="false">🌀 Spring or flex element</button>
+              <button class="pill" data-val="wedge"          data-tooltip="converts axial push into lateral clamping force" aria-pressed="false">🔺 Wedge or clamp jaw</button>
+              <button class="pill" data-val="inclined_plane" data-tooltip="guides, slides, or supports at an angle" aria-pressed="false">📐 Ramp or inclined surface</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label class="q-label">How is this part loaded?</label>
+            <p class="q-sublabel">Choose the load condition that dominates during normal use.</p>
+            <div class="pill-group" role="group" id="pg-load">
+              <button class="pill" data-val="static"  data-tooltip="held in place or loaded slowly and constantly (structural, brackets, mounts)" aria-pressed="false">📍 Steady</button>
+              <button class="pill" data-val="dynamic" data-tooltip="load reverses, vibrates, or repeats with each use (rotating parts, linkages)" aria-pressed="false">🔄 Cyclic</button>
+              <button class="pill" data-val="impact"  data-tooltip="sudden peak forces from drops, collisions, or striking (tools, bumpers)" aria-pressed="false">💥 Impact</button>
+              <button class="pill" data-val="static"  data-label="unloaded" data-tooltip="purely aesthetic, cover, or no significant structural demand" aria-pressed="false">💬 Unloaded</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label class="q-label">Where will this part live?</label>
+            <div class="pill-group" role="group" id="pg-env">
+              <button class="pill" data-val="indoor"    data-tooltip="controlled temp &amp; humidity" aria-pressed="false">🏠 Indoors</button>
+              <button class="pill" data-val="outdoor"   data-tooltip="rain, UV, temperature swings" aria-pressed="false">🌧 Outdoors</button>
+              <button class="pill" data-val="corrosive" data-tooltip="chemicals, salt water, or acids" aria-pressed="false">⚗️ Harsh</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label class="q-label">How critical is weight?</label>
+            <div class="pill-group" role="group" id="pg-weight">
+              <button class="pill" data-val="low"    data-tooltip="mass can be whatever" aria-pressed="false">🏋 Not important</button>
+              <button class="pill" data-val="medium" data-tooltip="reasonably light preferred" aria-pressed="false">⚖️ Moderate</button>
+              <button class="pill" data-val="high"   data-tooltip="minimize every gram" aria-pressed="false">🚀 Critical</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="q-block">
+            <label class="q-label">How long must it last?</label>
+            <p class="q-sublabel">Think about how often it’s loaded, not calendar time. Informs material fatigue requirements.</p>
+            <div class="pill-group" role="group" id="pg-life">
+              <button class="pill" data-val="50000"   data-tooltip="assembled once, used a handful of times" aria-pressed="false">🧪 One-time / quick test</button>
+              <button class="pill" data-val="100000"  data-tooltip="a few weeks of occasional loading" aria-pressed="false">📅 Short-term demo</button>
+              <button class="pill" data-val="200000"  data-tooltip="used regularly for 3–4 months" aria-pressed="false">🗓 One semester</button>
+              <button class="pill" data-val="500000"  data-tooltip="up to a year of active use" aria-pressed="false">🛠 Project lifespan</button>
+              <button class="pill" data-val="1000000" data-tooltip="1–3 years of regular daily use" aria-pressed="false">🔁 Multi-year product</button>
+              <button class="pill" data-val="2000000" data-tooltip="5+ years, moderate cycle count" aria-pressed="false">🏭 Light production</button>
+              <button class="pill" data-val="5000000" data-tooltip="10+ years or very high cycle count" aria-pressed="false">🛩 High-duty service</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label class="q-label">Budget priority</label>
+            <div class="pill-group" role="group" id="pg-cost">
+              <button class="pill" data-val="low"    aria-pressed="false">💰 Cheapest material that meets spec</button>
+              <button class="pill" data-val="medium" aria-pressed="false">⚖️ Balance cost and performance</button>
+              <button class="pill" data-val="high"   aria-pressed="false">🏆 Best material regardless of cost</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label class="q-label">How complex is the geometry?</label>
+            <div class="pill-group" role="group" id="pg-complexity">
+              <button class="pill" data-val="simple"   data-tooltip="flat plate, rod, tube, or ring" aria-pressed="false">▭ Simple</button>
+              <button class="pill" data-val="moderate" data-tooltip="a few holes, slots, or pockets" aria-pressed="false">◧ Moderate</button>
+              <button class="pill" data-val="complex"  data-tooltip="compound angles or organic shape" aria-pressed="false">🌀 Complex</button>
+            </div>
+          </div>
+          <div class="q-block">
+            <label class="q-label">Max material cost <span class="q-hint">— ceiling per kg</span></label>
+            <div class="num-input-wrap">
+              <input type="number" id="q-budget" value="15" min="0.1" step="0.5" aria-label="Max material cost in dollars per kilogram">
+              <span class="num-input-unit">$ / kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-cta" onclick="submitNeeds()" id="btn-needs">Predict Constraints →</button>
+        <div class="spinner-wrap" id="spin0" role="status" aria-live="polite"><div class="spinner"></div><span>Analysing part…</span></div>
+      </div>
+      <div class="error-box" id="err0" role="alert"></div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="step-panel" id="step1" aria-label="Material Selection">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Step 02 of 04</div>
+        <div class="panel-title">Predicted Constraints<br>&amp; Materials</div>
+        <p class="panel-desc">The ML layer predicted these engineering constraints. Select one of the top three recommended materials.</p>
+      </div>
+      <div class="sec-head">ML-Predicted Constraints</div>
+      <div class="readout-row">
+        <div class="readout-card"><div class="rc-label">Min. Yield Strength</div><div class="rc-value" id="rc-strength">—</div><div class="rc-unit">MPa</div></div>
+        <div class="readout-card"><div class="rc-label">Max. Density</div><div class="rc-value" id="rc-density">—</div><div class="rc-unit">g / cm³</div></div>
+        <div class="readout-card"><div class="rc-label">Max. Material Cost</div><div class="rc-value" id="rc-cost">—</div><div class="rc-unit">$ / kg</div></div>
+      </div>
+      <div class="sec-head">Top 3 Recommended Materials</div>
+      <div class="mat-list" id="mat-list" role="radiogroup" aria-label="Select a material"></div>
+      <div class="actions">
+        <button class="btn-cta" id="btn-mat" onclick="confirmMaterial()" disabled>Use Selected Material →</button>
+        <button class="btn-ghost" onclick="goBack(0)">← Back</button>
+      </div>
+      <div class="error-box" id="err1" role="alert"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-panel" id="step2" aria-label="Part Details">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Step 03 of 04</div>
+        <div class="panel-title">Part Details</div>
+        <p class="panel-desc">Every answer narrows the search to the specific BIDC machine — and exact lab — that can build your part.</p>
+      </div>
+      <div class="mat-selected-badge" id="geom-mat-badge" aria-live="polite">✶ <span id="badge-mat-name"></span></div>
+
+      <div class="q-block">
+        <label class="q-label">What is the primary purpose of this part?</label>
+        <div class="pill-group" role="group" id="pg-purpose">
+          <button class="pill" data-val="structural_frame" data-tooltip="load-bearing skeleton, truss, or chassis" aria-pressed="false">🏗 Structural frame</button>
+          <button class="pill" data-val="structural_frame" data-tooltip="thin-walled structural cover or body panel" aria-pressed="false">🧱 Panel or skin</button>
+          <button class="pill" data-val="mechanism"        data-tooltip="linkage, actuator, or drive component" aria-pressed="false">⚙️ Moving mechanism</button>
+          <button class="pill" data-val="mechanism"        data-tooltip="pipe fitting, valve body, manifold, or pump part" aria-pressed="false">💧 Fluid component</button>
+          <button class="pill" data-val="enclosure"        data-tooltip="encloses electronics, motors, or other parts" aria-pressed="false">📦 Enclosure or housing</button>
+          <button class="pill" data-val="enclosure"        data-tooltip="connector shell, wire guide, or PCB standoff" aria-pressed="false">🔌 Electrical mount</button>
+          <button class="pill" data-val="prototype_model"  data-tooltip="functional prototype or form-study model" aria-pressed="false">🔬 Proof-of-concept</button>
+          <button class="pill" data-val="art_decor"        data-tooltip="decorative, sculptural, or wearable piece" aria-pressed="false">🎨 Art or display</button>
+          <button class="pill" data-val="art_decor"        data-tooltip="body-contact grip, handle, or orthotic" aria-pressed="false">🧍 Ergonomic or wearable</button>
+          <button class="pill" data-val="tool_jig"         data-tooltip="holds workpieces during machining or assembly" aria-pressed="false">🔧 Fixture or jig</button>
+          <button class="pill" data-val="blade_cutting"    data-tooltip="edges, dies, punches, or impact heads" aria-pressed="false">⚔️ Blade or cutting tool</button>
+        </div>
+        <div class="specialty-divider">or — jump straight to a specialist lab</div>
+        <div class="specialty-grid">
+          <button class="specialty-card" onclick="selectSpecialty('electronics_pcb')"><div class="sc-icon">🔌</div><div class="sc-name">PCB / Circuit Board</div><div class="sc-arrow">Electronics Lab ↗</div></button>
+          <button class="specialty-card" onclick="selectSpecialty('fabric_textile')"><div class="sc-icon">🧵</div><div class="sc-name">Fabric / Sewn</div><div class="sc-arrow">Fabrics Lab ↗</div></button>
+          <button class="specialty-card" onclick="selectSpecialty('casting_molding')"><div class="sc-icon">🫙</div><div class="sc-name">Casting / Molding</div><div class="sc-arrow">Hot Works Lab ↗</div></button>
+          <button class="specialty-card" onclick="selectSpecialty('jewelry_small_metal')"><div class="sc-icon">💍</div><div class="sc-name">Jewelry / Small Metal</div><div class="sc-arrow">Metal Working ↗</div></button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label">What matters most in the finished part?</label>
+        <div class="pill-group" role="group" id="pg-priority">
+          <button class="pill" data-val="precision_fit"   data-tooltip="tight tolerances, bearing fits, or exact mating" aria-pressed="false">📐 Dimensional accuracy</button>
+          <button class="pill" data-val="strength"        data-tooltip="must withstand real mechanical loads without yielding" aria-pressed="false">💪 Structural strength</button>
+          <button class="pill" data-val="strength"        data-tooltip="surface must resist abrasion, erosion, or sliding wear" aria-pressed="false">🛡 Wear resistance</button>
+          <button class="pill" data-val="surface_finish"  data-tooltip="smooth finish, fine cosmetic detail, or optical clarity" aria-pressed="false">✨ Surface quality</button>
+          <button class="pill" data-val="flexibility"     data-tooltip="must elastically flex, bend, or compress without fracture" aria-pressed="false">🌀 Flexibility</button>
+          <button class="pill" data-val="flexibility"     data-tooltip="absorbs shocks and resists cracking under sudden loads" aria-pressed="false">🧶 Impact toughness</button>
+          <button class="pill" data-val="lightweight"     data-tooltip="minimize mass relative to strength (drones, robots, wearables)" aria-pressed="false">🪶 Lightweight</button>
+          <button class="pill" data-val="heat_resistance" data-tooltip="operates above 100°C or near heat sources" aria-pressed="false">🔥 Heat resistance</button>
+          <button class="pill" data-val="cost"            data-tooltip="cheapest process and material that meets the spec" aria-pressed="false">💲 Minimize cost</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label">What stage is your project at?</label>
+        <p class="q-sublabel">Helps match the right process — rough early parts vs. final production-intent parts use different machines.</p>
+        <div class="pill-group" role="group" id="pg-stage">
+          <button class="pill" data-val="concept"   data-tooltip="rough shape OK, likely to be redesigned" aria-pressed="false">💡 Concept / first test</button>
+          <button class="pill" data-val="prototype" data-tooltip="needs to work but may be remade" aria-pressed="false">🔩 Functional prototype</button>
+          <button class="pill" data-val="final"     data-tooltip="production intent, full performance required" aria-pressed="false">🏆 Final part</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label">What best describes the 3D shape?</label>
+        <div class="pill-group" role="group" id="pg-shape">
+          <button class="pill" data-val="flat_profile"  data-tooltip="2D cutout, sheet, plate, or panel" aria-pressed="false">▭ Flat profile</button>
+          <button class="pill" data-val="prismatic_3d"  data-tooltip="boxy or rectangular solid block" aria-pressed="false">🧱 Prismatic 3D</button>
+          <button class="pill" data-val="cylindrical"   data-tooltip="shaft, tube, ring, or knob" aria-pressed="false">🥫 Cylindrical / rotational</button>
+          <button class="pill" data-val="complex_3d"    data-tooltip="undercuts, compound angles, or organic form" aria-pressed="false">🌊 Complex 3D</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label">Bounding Box Dimensions <span class="q-hint">— outer size of the finished part</span></label>
+        <p class="q-sublabel">Checked against each machine’s physical work envelope.</p>
+        <div class="geo-grid">
+          <div class="geo-field"><label for="pd-length">Length (longest axis)</label><input type="number" id="pd-length" value="100" min="1" step="1"><div class="hint">mm</div></div>
+          <div class="geo-field"><label for="pd-width">Width</label><input type="number" id="pd-width" value="100" min="1" step="1"><div class="hint">mm</div></div>
+          <div class="geo-field"><label for="pd-height">Height / Thickness</label><input type="number" id="pd-height" value="20" min="0.1" step="1"><div class="hint">mm</div></div>
+          <div class="geo-field"><label for="pd-qty">Quantity</label><input type="number" id="pd-qty" value="1" min="1" step="1"><div class="hint">parts</div></div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label">What dimensional accuracy is needed?</label>
+        <p class="q-sublabel">If unsure, choose Standard — it covers most functional mechanical parts.</p>
+        <div class="pill-group" role="group" id="pg-tolerance">
+          <button class="pill" data-val="rough"     data-tooltip="mockups, enclosures, appearance parts" aria-pressed="false">🔨 Rough (&gt;1 mm)</button>
+          <button class="pill" data-val="standard"  data-tooltip="typical structural &amp; mechanical parts" aria-pressed="false">📏 Standard (0.1–1 mm)</button>
+          <button class="pill" data-val="precision" data-tooltip="bearing fits, tooling, tight assemblies" aria-pressed="false">🔬 Precision (&lt;0.1 mm)</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label class="q-label">How will this part be attached?</label>
+        <p class="q-sublabel">Welded or brazed joints require specific BIDC equipment and route you to the right lab.</p>
+        <div class="pill-group" role="group" id="pg-joining">
+          <button class="pill" data-val="bolted"     data-tooltip="needs drilled &amp; tapped holes" aria-pressed="false">🔩 Bolted / screwed</button>
+          <button class="pill" data-val="welded"     data-tooltip="permanent metal joint" aria-pressed="false">🔗 Welded / brazed</button>
+          <button class="pill" data-val="pressfit"   data-tooltip="no external fastener needed" aria-pressed="false">🤝 Press-fit / snap-fit</button>
+          <button class="pill" data-val="standalone" data-tooltip="not attached to anything else" aria-pressed="false">🚫 Standalone</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-cta" onclick="submitPartDetails()">Find My BIDC Machine →</button>
+        <button class="btn-ghost" onclick="goBack(1)">← Back</button>
+        <div class="spinner-wrap" id="spin2" role="status" aria-live="polite"><div class="spinner"></div><span>Matching machines…</span></div>
+      </div>
+      <div class="error-box" id="err2" role="alert"></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-panel" id="step3" aria-label="BIDC Recommendation">
+      <div class="panel-header">
+        <div class="panel-eyebrow">Step 04 of 04 — Complete</div>
+        <div class="panel-title">Your BIDC<br>Machine Match</div>
+      </div>
+      <div id="normal-result">
+        <div class="sec-head">ML Inferred Operation</div>
+        <div id="inferred-op-badge" class="inferred-op-badge" style="display:none">
+          ⚡ <span id="inferred-op-label"></span> &nbsp;·&nbsp; <span id="inferred-op-conf" class="inferred-op-conf"></span> confidence
+        </div>
+        <div class="sec-head">Best Machine Match</div>
+        <div class="machine-hero" id="machine-hero">
+          <div class="machine-hero-top">
+            <div class="machine-hero-icon" id="mh-icon">⚙️</div>
+            <div class="machine-hero-main">
+              <div class="machine-hero-lab"  id="mh-lab">Lab</div>
+              <div class="machine-hero-name" id="mh-name">Machine Name</div>
+              <div class="machine-hero-process" id="mh-process">Process</div>
+            </div>
+            <a class="lab-visit-btn" id="mh-url" href="#" target="_blank" rel="noopener noreferrer">Visit Lab ↗</a>
+          </div>
+          <div class="machine-hero-body">
+            <div class="mh-row"><span class="mh-label">What it does</span><span class="mh-val" id="mh-desc">—</span></div>
+            <div class="mh-row"><span class="mh-label">Equipment specs</span><span class="mh-val" id="mh-equip">—</span></div>
+            <div class="mh-row"><span class="mh-label">Materials handled</span><span class="mh-val" id="mh-matnote">—</span></div>
+            <div class="mh-row mh-tip-row"><span class="mh-label">💡 Tip</span><span class="mh-val" id="mh-tip">—</span></div>
+          </div>
+        </div>
+        <div class="sec-head" style="margin-top:26px">Why This Machine</div>
+        <div class="reason-chips" id="reason-chips"></div>
+        <div class="sec-head" style="margin-top:26px">All Compatible Machines — Match Score</div>
+        <div class="bar-chart" id="bar-chart" aria-label="Machine match scores"></div>
+        <div class="sec-head" style="margin-top:26px">Alternative Options</div>
+        <div class="alt-grid" id="alt-grid"></div>
+        <hr class="divider">
+        <div class="sec-head">Material Cost Estimate</div>
+        <div class="cost-panel" id="cost-panel"></div>
+      </div>
+      <div id="specialty-result" style="display:none">
+        <div class="sec-head">Specialist Fabrication Path</div>
+        <div class="specialty-hero" id="sp-hero">
+          <div class="specialty-hero-top">
+            <div class="specialty-hero-icon" id="sp-icon">🔌</div>
+            <div class="specialty-hero-main">
+              <div class="specialty-hero-tag"  id="sp-tag">Specialist Lab</div>
+              <div class="specialty-hero-name" id="sp-name">Lab Name</div>
+              <div style="margin-top:8px;font-size:13px;color:var(--muted)" id="sp-desc">—</div>
+            </div>
+            <a class="specialty-contact-btn" id="sp-url" href="#" target="_blank" rel="noopener noreferrer">Contact Lab ↗</a>
+          </div>
+          <ul class="specialty-equip-list" id="sp-equip"></ul>
+        </div>
+        <div class="sec-head" style="margin-top:26px">💡 Guidance</div>
+        <div style="background:rgba(218,170,0,.05);border:1px solid rgba(218,170,0,.18);border-radius:var(--radius);padding:18px 22px;font-size:13px;color:var(--text2);line-height:1.7" id="sp-tip"></div>
+      </div>
+      <!-- #2 Feedback widget ──────────────────────────────────── -->
+      <div class="feedback-block" id="feedback-block" style="display:none">
+        <div class="fb-title">Was this recommendation helpful?</div>
+        <div class="feedback-btns" id="feedback-btns">
+          <button class="fb-btn positive" id="fb-yes" onclick="submitFeedback('positive')">👍 Yes, it helped</button>
+          <button class="fb-btn negative" id="fb-no"  onclick="submitFeedback('negative')">👎 Not quite</button>
+        </div>
+        <div class="fb-note-wrap" id="fb-note-wrap">
+          <textarea id="fb-note" placeholder="Optional: what could be improved? (wrong machine, wrong process, etc.)" maxlength="400"></textarea>
+          <button class="fb-submit" onclick="sendFeedback()">Send Feedback</button>
+        </div>
+        <div class="fb-thanks" id="fb-thanks">✓ Thanks — your feedback helps improve future recommendations.</div>
+      </div>
+
+      <div class="restart-banner">
+        <p>BIDC is free for all Purdue students — <strong style="color:var(--gold2)">no charge for machine time</strong>.</p>
+        <button class="btn-cta" onclick="restart()">↺ New Analysis</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

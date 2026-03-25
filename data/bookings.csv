@@ -1,0 +1,2 @@
+timestamp,machine_id,machine_name,lab,material_class,operation,shape
+2026-03-15T22:56:27.444160+00:00,tig_welder,Lincoln Electric Precision TIG 375 — TIG Welder,Hot Works,metal_nonferrous,joining,cylindrical
