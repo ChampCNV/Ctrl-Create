@@ -1,4 +1,15 @@
+"""
+process_module.py  —  BIDC Machine Matching Engine
+----------------------------------------------------
+Replaces the generic manufacturing-process ML classifier with a
+physics-grounded constraint-satisfaction + weighted-scoring engine that
+maps a user's part requirements to the exact BIDC machine(s) that can
+manufacture it, based on real machine specs from purdue.edu/bidc/resources/
 
+No ML training required.  The "match %" shown in the UI is a normalised
+score (0-100) based on how well each machine satisfies the user's material,
+dimensional, tolerance, and operation requirements.
+"""
 from __future__ import annotations
 
 # Tolerance look-up: user choice -> required achievable mm accuracy
